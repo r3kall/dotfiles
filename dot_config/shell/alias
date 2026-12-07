@@ -117,7 +117,7 @@ __aur() {
   fi
 }
 
-pacup() {
+pacup_arch() {
   local aur
   aur="$(__aur)"
   if [ -n "$aur" ]; then
@@ -126,6 +126,14 @@ pacup() {
     sudo pacman -Syu
   fi
 }
+
+flatup() {
+  if __has flatpak; then
+    flatpak update
+  fi
+}
+
+pacup() { pacup_arch && flatup; }
 
 pacs() { pacman -Ss -- "$*"; }
 paci() {

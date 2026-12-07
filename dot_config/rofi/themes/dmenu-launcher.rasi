@@ -46,7 +46,7 @@ window {
     fullscreen:                  false;
     width:                       100%;
     x-offset:                    0px;
-    y-offset:                    -50px;
+    y-offset:                    0px;
 
     /* properties for all widgets */
     enabled:                     true;
